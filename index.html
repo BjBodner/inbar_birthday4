@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יום הולדת שמח ענבר!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Assistant:wght@300;400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d5a27;
+            --secondary: #e67e22;
+            --accent: #f1c40f;
+            --glass: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --text-light: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background: #0f172a;
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('nature.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            max-width: 800px;
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+        }
+
+        /* Glass Cards Container */
+        .container {
+            padding: 100px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: var(--secondary);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Section Backgrounds */
+        .nature-section { background: linear-gradient(to bottom, #0f172a, #14532d); }
+        .food-section { background: linear-gradient(to bottom, #14532d, #7c2d12); }
+        .travel-section { background: linear-gradient(to bottom, #7c2d12, #0f172a); }
+
+        /* Wishes Section */
+        .wishes {
+            padding: 100px 20px;
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .wishes-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 50px;
+            border-radius: 40px;
+            border: 1px dashed var(--glass-border);
+        }
+
+        .wishes h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: #ff9ff3;
+        }
+
+        .wishes p {
+            font-size: 1.4rem;
+            line-height: 2;
+            font-style: italic;
+        }
+
+        /* Button */
+        .btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(230, 126, 34, 0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating elements */
+        .floating {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        /* Confetti Canvas */
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            font-size: 0.9rem;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.2rem; }
+            .container { padding: 50px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti"></canvas>
+
+    <section class="hero">
+        <h1>ענבר האהובה שלנו! ❤️</h1>
+        <p>מזל טוב ליום ההולדת! את ההשראה שלנו לחיים מלאי הרפתקאות, טעמים ויופי.</p>
+        <button class="btn" onclick="startCelebration()">לחצי כאן לחגיגה! ✨</button>
+    </section>
+
+    <div class="nature-section">
+        <div class="container">
+            <div class="card">
+                <img src="nature.png" alt="טבע">
+                <h2>החיבור לטבע</h2>
+                <p>כמו היערות שאת כל כך אוהבת, את מביאה איתך רוגע, עוצמה ופריחה לכל מקום שאת מגיעה אליו.</p>
+            </div>
+
+            <div class="card">
+                <img src="travel.png" alt="טיולים">
+                <h2>הרפתקאות חדשות</h2>
+                <p>מאחלים לך עוד אינספור שבילים שלא צעדת בהם, נופים שטרם ראית וזכרונות שרק מחכים להיווצר.</p>
+            </div>
+
+            <div class="card">
+                <img src="food.png" alt="אוכל">
+                <h2>טעם החיים</h2>
+                <p>כי אין כמו ארוחה טובה במקום חדש כדי לסגור יום מושלם של טיולים. שתמיד תהיי מוקפת בטעמים הכי משובחים!</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="wishes">
+        <div class="wishes-box">
+            <h2>מזל טוב ענבר!</h2>
+            <p>
+                מאחלים לך שנה של פריחה וצמיחה,<br>
+                שנה של גילויים מרגשים במקומות רחוקים וקרובים,<br>
+                שנה של ארוחות בלתי נשכחות ורגעים מתוקים,<br>
+                והכי חשוב - שתמשיכי להיות בדיוק מי שאת.<br><br>
+                <strong>אוהבים אותך המון!</strong>
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        נבנה באהבה על ידי בנג'י והחברים המכניים &copy; 2026
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function startCelebration() {
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                // since particles fall down, start a bit higher than random
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+            
+            // Single big burst
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+        // Add some scroll reveal effect
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if(cardTop < window.innerHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize cards state
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'all 0.8s ease-out';
+        });
+    </script>
+</body>
+</html>
